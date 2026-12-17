@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#e31837" />
+  <meta name="description" content="A KFC-inspired food ordering website concept. Explore the menu and build your order." />
+  <title>KFC — Good Times. Great Chicken.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23e31837'/%3E%3Ctext x='50' y='67' font-size='52' font-family='Arial' font-weight='bold' text-anchor='middle' fill='white'%3EK%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <div class="announcement"><span class="announcement-dot"></span> THE CRUNCH IS CALLING <span class="announcement-divider">—</span> ORDER YOUR FAVOURITES TODAY</div>
+
+  <header class="site-header" id="top">
+    <a class="brand" href="#top" aria-label="KFC home">
+      <span class="brand-mark">K</span>
+      <span class="brand-name">KFC<span class="brand-period">.</span><small>IT'S FINGER LICKIN' GOOD</small></span>
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+      <a class="nav-link active" href="#home">Home</a>
+      <a class="nav-link" href="#menu">Our Menu</a>
+      <a class="nav-link" href="#story">The KFC feeling</a>
+    </nav>
+    <div class="header-actions">
+      <button class="location-button" id="locationButton" type="button" aria-label="Choose location"><span class="pin-icon">⌖</span><span>Choose location</span></button>
+      <button class="cart-button" id="openCart" type="button" aria-label="Open shopping bag">
+        <span class="bag-icon" aria-hidden="true">▱</span><span class="cart-label">My basket</span><span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="mobile-menu-button" id="mobileMenuButton" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> MADE FOR THE MOMENT</div>
+        <h1>GOOD TIMES.<br /><em>GREAT</em> CHICKEN.</h1>
+        <p class="hero-description">That unmistakable crunch. The juicy bite. The little moment of happiness that only your favourite chicken can bring.</p>
+        <div class="hero-actions">
+          <a class="primary-button" href="#menu">Explore the menu <span aria-hidden="true">↗</span></a>
+          <span class="hero-note"><span class="note-star">✳</span> Freshly prepared. Always worth it.</span>
+        </div>
+        <div class="hero-stats">
+          <div><strong>11</strong><span>herbs & spices</span></div>
+          <i></i>
+          <div><strong>100%</strong><span>crave-worthy</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-image-frame">
+          <img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=1200&q=88" alt="Golden, crispy fried chicken pieces" />
+          <div class="image-caption"><span class="caption-small">THE ORIGINAL CRUNCH</span><strong>CRISPY<br />HAPPINESS.</strong></div>
+        </div>
+        <div class="floating-stamp"><span>MADE WITH</span><strong>LOVE</strong><span>& A LITTLE CRUNCH</span></div>
+        <span class="hero-scribble" aria-hidden="true">✳</span>
+      </div>
+      <a class="scroll-cue" href="#menu"><span></span> SCROLL TO EXPLORE</a>
+    </section>
+
+    <section class="menu-section section-wrap" id="menu">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-line"></span> SOMETHING FOR EVERY CRAVING</div>
+          <h2>THE GOOD STUFF<span>.</span></h2>
+        </div>
+        <p>From the first bite to the last crumb.<br />Find your kind of delicious.</p>
+      </div>
+
+      <div class="menu-tools">
+        <div class="category-list" id="categoryList" role="group" aria-label="Filter menu">
+          <button class="category-chip active" data-category="all" type="button">Everything <span>08</span></button>
+          <button class="category-chip" data-category="chicken" type="button">Chicken</button>
+          <button class="category-chip" data-category="burgers" type="button">Burgers</button>
+          <button class="category-chip" data-category="buckets" type="button">Buckets</button>
+          <button class="category-chip" data-category="sides" type="button">Sides & drinks</button>
+        </div>
+        <label class="search-box"><span aria-hidden="true">⌕</span><input id="menuSearch" type="search" placeholder="Find your favourite..." autocomplete="off" /><kbd>/</kbd></label>
+      </div>
+
+      <div class="product-grid" id="productGrid" aria-live="polite"></div>
+      <div class="empty-state" id="emptyState" hidden><span>⌕</span><h3>No bites found.</h3><p>Try another search or category.</p></div>
+      <p class="menu-footnote">Menu and prices shown are sample content for this website demo. Availability and pricing may vary.</p>
+    </section>
+
+    <section class="story-section" id="story">
+      <div class="story-photo"><img src="https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=1200&q=88" alt="A delicious spread of crispy fried chicken" loading="lazy" /><span class="photo-tag">A LITTLE JOY IN EVERY BITE</span></div>
+      <div class="story-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> MORE THAN A MEAL</div>
+        <h2>IT'S THE<br /><em>CRUNCH</em> WE<br />COME BACK FOR.</h2>
+        <p>Some cravings don't need a reason. A bucket to share, a burger for the road, or a little treat just because. Make room for the good stuff.</p>
+        <a class="text-link" href="#menu">Find your favourite <span>↗</span></a>
+      </div>
+      <div class="story-number">01<span>/</span>03</div>
+    </section>
+
+    <section class="bottom-cta">
+      <div class="cta-pattern" aria-hidden="true">✳ &nbsp; ✳ &nbsp; ✳ &nbsp; ✳</div>
+      <div class="eyebrow light"><span class="eyebrow-line"></span> YOUR NEXT FAVOURITE IS WAITING</div>
+      <h2>LET'S MAKE<br /><em>IT A FEAST.</em></h2>
+      <a class="light-button" href="#menu">Order something good <span>↗</span></a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="#top"><span class="brand-mark">K</span><span class="brand-name">KFC<span class="brand-period">.</span><small>IT'S FINGER LICKIN' GOOD</small></span></a>
+    <p>Good food. Good mood. That's the whole story.</p>
+    <div class="footer-bottom"><span>© 2026 KFC website concept</span><span>Unofficial front-end demo · No real orders are placed</span><a href="#top">Back to top ↑</a></div>
+  </footer>
+
+  <div class="overlay" id="overlay" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Your basket" aria-modal="true" role="dialog" aria-hidden="true">
+    <div class="drawer-header"><div><span class="drawer-kicker">GOOD CHOICE</span><h2>Your basket<span>.</span></h2></div><button class="icon-button" id="closeCart" type="button" aria-label="Close basket">×</button></div>
+    <div class="cart-items" id="cartItems"><div class="cart-empty"><span class="empty-bag">▱</span><h3>Your basket is taking a break.</h3><p>Add something delicious from the menu.</p><button class="primary-button" id="browseMenu" type="button">Browse menu <span>↗</span></button></div></div>
+    <div class="drawer-bottom" id="drawerBottom" hidden>
+      <div class="subtotal-row"><span>Subtotal</span><strong id="cartSubtotal">₹0</strong></div>
+      <div class="delivery-note">Taxes and delivery charges are calculated at checkout.</div>
+      <button class="checkout-button" id="checkoutButton" type="button">Continue to checkout <span>→</span></button>
+    </div>
+  </aside>
+
+  <div class="modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle" hidden>
+    <div class="modal-card">
+      <button class="icon-button modal-close" id="closeCheckout" type="button" aria-label="Close checkout">×</button>
+      <span class="drawer-kicker">ALMOST THERE</span>
+      <h2 id="checkoutTitle">Make it yours<span>.</span></h2>
+      <p class="modal-intro">This is a front-end demo, so no payment or real order will be taken.</p>
+      <form id="checkoutForm">
+        <label class="field-label" for="customerName">Your name</label>
+        <input class="form-field" id="customerName" name="name" placeholder="Enter your name" required />
+        <label class="field-label" for="customerPhone">Mobile number</label>
+        <input class="form-field" id="customerPhone" name="phone" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number" required />
+        <label class="field-label" for="orderType">How would you like it?</label>
+        <select class="form-field" id="orderType" name="orderType"><option value="Pickup">I'll pick it up</option><option value="Delivery">Delivery</option></select>
+        <button class="checkout-button form-submit" type="submit">Place demo order <span>→</span></button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
